@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yousef Srour — Software, AI Automation, Private Servers &amp; Cybersecurity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-card: #0f172a;
+      --bg-soft: #131e36;
+      --line: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent2: #10b981;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', 'Heebo', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #0e2240 0%, var(--bg) 42%), var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Nav */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 0; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; font-size: 1.05rem; letter-spacing: 0.01em; }
+    .brand span { color: var(--accent); }
+    .langs { display: flex; gap: 6px; }
+    .lang-btn {
+      background: var(--bg-card); color: var(--muted);
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: 5px 12px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .lang-btn.active, .lang-btn:hover {
+      background: rgba(56, 189, 248, 0.16); color: var(--accent); border-color: var(--accent);
+    }
+
+    /* Hero */
+    .hero { padding: 54px 0 36px; text-align: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(16, 185, 129, 0.12); color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 999px; padding: 5px 14px; font-size: 0.82rem; font-weight: 600;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.8vw, 3.35rem);
+      font-weight: 800; line-height: 1.12; letter-spacing: -0.025em;
+      max-width: 820px; margin: 0 auto 16px;
+    }
+    h1 .grad {
+      background: linear-gradient(90deg, var(--accent), #6ee7b7);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .lead {
+      color: var(--muted); font-size: 1.06rem; max-width: 680px; margin: 0 auto 28px;
+    }
+    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 10px; font-weight: 700; font-size: 0.95rem;
+      transition: 0.18s ease; cursor: pointer; border: none;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, #0284c7, #10b981); color: #fff;
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.25);
+    }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-ghost {
+      background: var(--bg-card); color: var(--text); border: 1px solid var(--line);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Trust Strip */
+    .trust {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px; margin: 28px 0 48px;
+    }
+    .trust-card {
+      background: var(--bg-card); border: 1px solid var(--line);
+      border-radius: 12px; padding: 14px 16px; text-align: center;
+    }
+    .trust-card strong { display: block; font-size: 0.95rem; color: var(--text); }
+    .trust-card span { font-size: 0.8rem; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 28px 0 38px; }
+    .sec-head { margin-bottom: 22px; }
+    .sec-head h2 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.015em; }
+    .sec-head p { color: var(--muted); margin-top: 4px; font-size: 0.95rem; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--line);
+      border-radius: 14px; padding: 20px; display: flex; flex-direction: column;
+      transition: 0.18s ease;
+    }
+    .card:hover { border-color: rgba(56, 189, 248, 0.45); transform: translateY(-2px); }
+    .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+    .card h3 { font-size: 1.08rem; font-weight: 700; }
+    .price { color: #6ee7b7; font-weight: 800; font-size: 0.92rem; white-space: nowrap; }
+    .card p { color: var(--muted); font-size: 0.9rem; flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .tag {
+      font-size: 0.74rem; font-weight: 600; color: #bae6fd;
+      background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 6px; padding: 3px 8px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line); padding: 32px 0 44px; text-align: center;
+      color: var(--muted); font-size: 0.88rem;
+    }
+    .footer-links { display: flex; justify-content: center; gap: 18px; margin-bottom: 10px; flex-wrap: wrap; }
+    .footer-links a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">Yousef <span>Srour</span></div>
+      <div class="langs">
+        <button class="lang-btn active" onclick="setLang('en')">English</button>
+        <button class="lang-btn" onclick="setLang('he')">עברית</button>
+        <button class="lang-btn" onclick="setLang('ar')">العربية</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="badge" data-i18n="badge">Available for freelance projects · CEH Certified</div>
+      <h1><span data-i18n="hero1">Build smarter systems.</span> <span class="grad" data-i18n="hero2">Automate, host &amp; secure.</span></h1>
+      <p class="lead" data-i18n="lead">Software Engineering student at Braude College (2028) &amp; Certified Ethical Hacker helping businesses launch fast websites, AI automations, private self-hosted servers, and security audits.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://wa.me/972528879441?text=Hi%20Yousef%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20project" target="_blank" data-i18n="cta_wa">Message on WhatsApp</a>
+        <a class="btn btn-ghost" href="mailto:yousefsrour50@gmail.com?subject=Project%20Inquiry" data-i18n="cta_mail">Send Email</a>
+      </div>
+
+      <div class="trust">
+        <div class="trust-card"><strong>Braude College</strong><span data-i18n="t1">B.Sc. Software Eng. (2028)</span></div>
+        <div class="trust-card"><strong>EC-Council CEH</strong><span data-i18n="t2">Certified Ethical Hacker</span></div>
+        <div class="trust-card"><strong>HackerU + CCNA</strong><span data-i18n="t3">540 Practical Cyber Hours</span></div>
+        <div class="trust-card"><strong>EN · HE · AR</strong><span data-i18n="t4">Trilingual Support</span></div>
+      </div>
+    </div>
+
+    <section>
+      <div class="sec-head">
+        <h2 data-i18n="srv_title">Services &amp; Starting Packages</h2>
+        <p data-i18n="srv_sub">Clear fixed quotes, clean documentation, and full ownership of everything we build.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-top"><h3 data-i18n="s1_t">AI &amp; Workflow Automation</h3><span class="price" data-i18n="s1_p">From ₪1,400 / $95+</span></div>
+          <p data-i18n="s1_d">Connect WhatsApp, forms, email, Google Sheets, CRM, and OpenAI/Claude agents using n8n, Make, or Python to eliminate repetitive manual work.</p>
+          <div class="tags"><span class="tag">n8n / Make</span><span class="tag">Python</span><span class="tag">OpenAI &amp; Claude</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><h3 data-i18n="s2_t">Private Business Server &amp; Internal Storage</h3><span class="price" data-i18n="s2_p">From ₪2,200 / $120+</span></div>
+          <p data-i18n="s2_d">Professional Ubuntu/Docker/Proxmox servers with private internal storage (Nextcloud), secure mobile &amp; desktop app access for your team, VPN, firewall hardening, and encrypted backups.</p>
+          <div class="tags"><span class="tag">Linux / Docker</span><span class="tag">Internal Storage</span><span class="tag">App Access &amp; VPN</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><h3 data-i18n="s5_t">NFC Google Review Cards + Maps &amp; Waze</h3><span class="price" data-i18n="s5_p">₪100–₪300</span></div>
+          <p data-i18n="s5_d">Tap-to-review NFC card linked directly to your Google Maps review page (₪200 standalone, ₪100 bundled) + Google Maps &amp; Waze business listing setup (₪100 standalone). Full bundle: ₪150 with any project!</p>
+          <div class="tags"><span class="tag">NFC Card</span><span class="tag">Google Maps</span><span class="tag">Waze</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><h3 data-i18n="s3_t">Fast Business Websites</h3><span class="price" data-i18n="s3_p">From ₪1,500 / $150+</span></div>
+          <p data-i18n="s3_d">Modern, mobile-first websites with Hebrew/Arabic/English RTL/LTR support, direct WhatsApp booking buttons, lead capture forms, and SSL setup.</p>
+          <div class="tags"><span class="tag">RTL / LTR</span><span class="tag">Mobile-First</span><span class="tag">WhatsApp Leads</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><h3 data-i18n="s4_t">OWASP Web &amp; App Security Audit</h3><span class="price" data-i18n="s4_p">From ₪1,500 / $100+</span></div>
+          <p data-i18n="s4_d">Authorized ethical hacking checks (Burp Suite, OWASP ZAP, Frida, Nmap) with prioritized risk scores and step-by-step developer remediation guides.</p>
+          <div class="tags"><span class="tag">CEH</span><span class="tag">OWASP Top 10</span><span class="tag">Fix Report</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2 data-i18n="prj_title">Selected Software &amp; Security Projects</h2>
+        <p data-i18n="prj_sub">Hands-on engineering across AI, mobile, real-time systems, and cybersecurity.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Advanced AI-Powered Trading Journal</h3>
+          <p data-i18n="p1_d">Python application combining LLM API analysis, behavioral pattern recognition, risk-to-reward metrics, and equity curve dashboards.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">LLM API</span><span class="tag">Analytics</span></div>
+        </div>
+        <div class="card">
+          <h3>Smart Alarm &amp; Routine Mobile App</h3>
+          <p data-i18n="p2_d">Cross-platform React Native app with reliable background scheduling, notification triggers, and anti-oversleep challenge modules.</p>
+          <div class="tags"><span class="tag">React Native</span><span class="tag">Agile Team</span></div>
+        </div>
+        <div class="card">
+          <h3>K-Masters — Indie Action Game</h3>
+          <p data-i18n="p3_d">Fast-paced C++ indie game inspired by GunZ: The Duel, engineered for responsive combat logic and modular game architecture.</p>
+          <div class="tags"><span class="tag">C++</span><span class="tag">Game Architecture</span></div>
+        </div>
+        <div class="card">
+          <h3>Web, Mobile &amp; AD Pentesting Labs</h3>
+          <p data-i18n="p4_d">540 practical hours auditing Android/iOS/web apps and Windows/AD networks using Burp Suite, Frida, MobSF, Metasploit, and Wireshark.</p>
+          <div class="tags"><span class="tag">Burp Suite</span><span class="tag">Frida / MobSF</span><span class="tag">Active Directory</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="footer-links">
+      <a href="https://github.com/yousefsrour" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/yousef-srour-0191ba1a7/" target="_blank">LinkedIn</a>
+      <a href="https://wa.me/972528879441" target="_blank">+972 52-887-9441</a>
+      <a href="mailto:yousefsrour50@gmail.com">yousefsrour50@gmail.com</a>
+    </div>
+    <p>Eilaboun, Northern Israel · Serving clients locally &amp; worldwide</p>
+  </footer>
+
+  <script>
+    const copy = {
+      en: {
+        dir: 'ltr', badge: 'Available for freelance projects · CEH Certified',
+        hero1: 'Build smarter systems.', hero2: 'Automate, host & secure.',
+        lead: 'Software Engineering student at Braude College (2028) & Certified Ethical Hacker helping businesses launch fast websites, AI automations, private self-hosted servers, and security audits.',
+        cta_wa: 'Message on WhatsApp', cta_mail: 'Send Email',
+        t1: 'B.Sc. Software Eng. (2028)', t2: 'Certified Ethical Hacker', t3: '540 Practical Cyber Hours', t4: 'Trilingual Support',
+        srv_title: 'Services & Starting Packages', srv_sub: 'Clear fixed quotes, clean documentation, and full ownership of everything we build.',
+        s1_t: 'AI & Workflow Automation', s1_p: 'From ₪1,400 / $95+', s1_d: 'Connect WhatsApp, forms, email, Google Sheets, CRM, and OpenAI/Claude agents using n8n, Make, or Python to eliminate repetitive manual work.',
+        s2_t: 'Private Business Server & Internal Storage', s2_p: 'From ₪2,200 / $120+', s2_d: 'Professional Ubuntu/Docker/Proxmox servers with private internal storage (Nextcloud), secure mobile & desktop app access for your team, VPN, firewall hardening, and encrypted backups.',
+        s5_t: 'NFC Google Review Cards + Maps & Waze', s5_p: '₪100–₪300', s5_d: 'Tap-to-review NFC card linked directly to your Google Maps review page (₪200 standalone, ₪100 bundled) + Google Maps & Waze business listing setup (₪100 standalone). Full bundle: ₪150 with any project!',
+        s3_t: 'Fast Business Websites', s3_p: 'From ₪1,500 / $150+', s3_d: 'Modern, mobile-first websites with Hebrew/Arabic/English RTL/LTR support, direct WhatsApp booking buttons, lead capture forms, and SSL setup.',
+        s4_t: 'OWASP Web & App Security Audit', s4_p: 'From ₪1,500 / $100+', s4_d: 'Authorized ethical hacking checks (Burp Suite, OWASP ZAP, Frida, Nmap) with prioritized risk scores and step-by-step developer remediation guides.',
+        prj_title: 'Selected Software & Security Projects', prj_sub: 'Hands-on engineering across AI, mobile, real-time systems, and cybersecurity.',
+        p1_d: 'Python application combining LLM API analysis, behavioral pattern recognition, risk-to-reward metrics, and equity curve dashboards.',
+        p2_d: 'Cross-platform React Native app with reliable background scheduling, notification triggers, and anti-oversleep challenge modules.',
+        p3_d: 'Fast-paced C++ indie game inspired by GunZ: The Duel, engineered for responsive combat logic and modular game architecture.',
+        p4_d: '540 practical hours auditing Android/iOS/web apps and Windows/AD networks using Burp Suite, Frida, MobSF, Metasploit, and Wireshark.'
+      },
+      he: {
+        dir: 'rtl', badge: 'זמין לפרויקטים חדשים · מוסמך סייבר CEH',
+        hero1: 'מערכות חכמות לעסק.', hero2: 'אוטומציה, שרתים ואבטחה.',
+        lead: 'סטודנט להנדסת תוכנה במכללת בראודה (2028) ומומחה אבטחת מידע (CEH). בונה עבור עסקים אתרים מהירים, אוטומציות AI, שרתים פרטיים מאובטחים ובדיקות אבטחה.',
+        cta_wa: 'שלח הודעה בוואטסאפ', cta_mail: 'שלח אימייל',
+        t1: 'הנדסת תוכנה (2028)', t2: 'האקר אתי מוסמך', t3: '540 שעות מעשיות בסייבר', t4: 'עברית · אנגלית · ערבית',
+        srv_title: 'שירותים וחבילות התחלה', srv_sub: 'מחירים שקופים, תיעוד מסודר ובעלות מלאה שלכם על כל המערכת.',
+        s1_t: 'אוטומציות AI ותהליכים', s1_p: 'החל מ-₪1,400', s1_d: 'חיבור וואטסאפ, טפסים, מייל, Google Sheets, CRM וסוכני OpenAI/Claude בעזרת n8n, Make או Python לחיסכון משמעותי בזמן.',
+        s2_t: 'שרת עסקי ואחסון פנימי עם גישת אפליקציה', s2_p: 'החל מ-₪2,200', s2_d: 'הקמת שרת מקצועי (Ubuntu/Docker/Proxmox) עם אחסון קבצים פנימי (Nextcloud), גישה מאובטחת מאפליקציה בנייד/מחשב לצוות, חיבור VPN וגיבויים מוצפנים אוטומטיים.',
+        s5_t: 'כרטיס NFC לביקורות גוגל + Maps ו-Waze', s5_p: '₪100–₪300', s5_d: 'כרטיס NFC חכם שמפנה בנגיעה ישירה לעמוד הביקורות שלכם בגוגל (₪200 / ₪100 בחבילה) + פתיחת/סידור העסק ב-Google Maps ו-Waze (₪100). חבילה מלאה: ₪150 בלבד עם כל פרויקט!',
+        s3_t: 'בניית אתרים מהירים לעסקים', s3_p: 'החל מ-₪1,500', s3_d: 'אתרים מודרניים מותאמים לנייד בעברית/ערבית/אנגלית עם חיבור ישיר לוואטסאפ, טפסי לידים ואבטחת SSL.',
+        s4_t: 'בדיקות אבטחת מידע (OWASP)', s4_p: 'החל מ-₪1,500', s4_d: 'מבדקי אבטחה מורשים לווב ולאפליקציות (Burp Suite, OWASP ZAP, Frida, Nmap) כולל דוח סיכונים ותיקונים מעשיים.',
+        prj_title: 'פרויקטים נבחרים', prj_sub: 'פיתוח AI, מובייל, מערכות זמן אמת ואבטחת מידע.',
+        p1_d: 'יומן מסחר ב-Python המשלב מודלי LLM לניתוח אסטרטגיות, זיהוי דפוסי התנהגות ומדדי סיכון/תשואה.',
+        p2_d: 'אפליקציית React Native עם תזמון רקע אמין, התראות ואתגרי השכמה אינטראקטיביים.',
+        p3_d: 'משחק אקשן אינדי ב-C++ בהשראת GunZ: The Duel עם לוגיקת קרב מהירה וארכיטקטורה מודולרית.',
+        p4_d: '540 שעות מעשיות במבדקי אבטחה למובייל, ווב ורשתות Windows/AD.'
+      },
+      ar: {
+        dir: 'rtl', badge: 'متاح لمشاريع جديدة · شهادة CEH للأمن السيبراني',
+        hero1: 'أنظمة أذكى لشغلك.', hero2: 'أتمتة، سيرفرات وحماية.',
+        lead: 'طالب هندسة برمجيات في كلية براودا (2028) وأخصائي أمن سيبراني معتمد (CEH). أساعد الشركات ببناء مواقع سريعة، أتمتة بالذكاء الاصطناعي، سيرفرات خاصة آمنة، وفحوصات أمنية.',
+        cta_wa: 'تواصل عبر واتساب', cta_mail: 'أرسل إيميل',
+        t1: 'هندسة برمجيات (2028)', t2: 'مخترق أخلاقي معتمد', t3: '540 ساعة عملية سيبراني', t4: 'عربي · إنجليزي · عبري',
+        srv_title: 'الخدمات والباقات', srv_sub: 'أسعار واضحة وثابتة، توثيق مرتب، وملكية كاملة لك لكل ما نبنيه.',
+        s1_t: 'أتمتة المهام والذكاء الاصطناعي', s1_p: 'ابتداءً من ₪1,400', s1_d: 'ربط واتساب والنماذج والإيميل وجداول Google وCRM مع OpenAI/Claude باستخدام n8n أو Make أو Python لتوفير ساعات عمل.',
+        s2_t: 'سيرفر احترافي وتخزين داخلي مع تطبيق', s2_p: 'ابتداءً من ₪2,200', s2_d: 'تركيب سيرفر احترافي (Ubuntu/Docker/Proxmox) مع تخزين داخلي خاص (Nextcloud)، وصول آمن عبر تطبيق الهاتف والكمبيوتر للفريق، VPN ونسخ احتياطي مشفر.',
+        s5_t: 'بطاقة NFC لتقييمات جوجل + Maps وWaze', s5_p: '₪100–₪300', s5_d: 'بطاقة NFC ذكية تفتح صفحة التقييم مباشرة بلمسة واحدة (₪200 / ₪100 مع الباقة) + إضافة وتنظيم موقع المحل على Google Maps وWaze (₪100). الباقة الكاملة: ₪150 فقط مع أي مشروع!',
+        s3_t: 'تصميم مواقع سريعة للشركات', s3_p: 'ابتداءً من ₪1,500', s3_d: 'مواقع حديثة متوافقة مع الهواتف (عربي/عبري/إنجليزي) مع زر واتساب مباشر ونماذج حجز وSSL.',
+        s4_t: 'فحص أمن المواقع والتطبيقات', s4_p: 'ابتداءً من ₪1,500', s4_d: 'فحوصات أمنية مصرح بها (Burp Suite, OWASP ZAP, Frida, Nmap) مع تقرير مخاطر وخطوات إصلاح واضحة.',
+        prj_title: 'مشاريع مختارة', prj_sub: 'خبرة عملية بالذكاء الاصطناعي، الموبايل، الألعاب والأمن السيبراني.',
+        p1_d: 'تطبيق Python يدمج نماذج LLM لتحليل الأداء والأنماط ومؤشرات المخاطرة والعائد.',
+        p2_d: 'تطبيق React Native متعدد المنصات للتنبيهات والمهام اليومية وتحديات الاستيقاظ.',
+        p3_d: 'لعبة أكشن مستقلة بـ C++ مستوحاة من GunZ: The Duel مع بنية برمجية سريعة ومرنة.',
+        p4_d: '540 ساعة عملية في فحص أمان تطبيقات الويب والموبايل وشبكات Windows/AD.'
+      }
+    };
+    function setLang(l) {
+      const c = copy[l];
+      document.documentElement.lang = l;
+      document.documentElement.dir = c.dir;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      document.querySelector(`.lang-btn[onclick="setLang('${l}')"]`).classList.add('active');
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (c[k]) el.textContent = c[k];
+      });
+    }
+  </script>
+</body>
+</html>
